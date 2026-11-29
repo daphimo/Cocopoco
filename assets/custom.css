@@ -41,3 +41,26 @@ cart-drawer [class*='rbr-container'] {
   margin: 0 0 0.5em 1.2em;
   list-style-position: outside;
 }
+
+
+.main-product__details ul li p {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+.main-product__details ul li {
+  margin: 0 0 0.5em 1.2em;
+  list-style-position: outside;
+}
+
+.main-product__details ol li p {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+.main-product__details ol li {
+  margin: 0 0 0.5em 1.2em;
+  list-style-position: outside;
+}
