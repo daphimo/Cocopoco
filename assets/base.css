@@ -82,9 +82,8 @@ collection-component {
 /* base */
 
 .page-width {
-  max-width: var(--page-width);
-  margin: 0 auto;
-  padding: 0 1.5rem;
+      width: min(calc(100% - 4rem), var(--page-width));
+    margin: 0 auto;
 }
 
 body:has(.section-header .drawer-menu) .announcement-bar-section .page-width {
@@ -106,10 +105,6 @@ body:has(.section-header .drawer-menu) .announcement-bar-section .page-width {
 }
 
 @media screen and (min-width: 750px) {
-  .page-width {
-    padding: 0 5rem;
-  }
-
   .header.page-width,
   .utility-bar__grid.page-width {
     padding-left: 3.2rem;
