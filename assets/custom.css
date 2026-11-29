@@ -65,6 +65,6 @@ cart-drawer [class*='rbr-container'] {
   list-style-position: outside;
 }
 
-.main-product__collapsible-content {
+.main-product__collapsible-panel.is-open .main-product__collapsible-content {
   padding-bottom: 1rem;
 }
