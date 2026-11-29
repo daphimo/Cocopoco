@@ -64,3 +64,7 @@ cart-drawer [class*='rbr-container'] {
   margin: 0 0 0.5em 1.2em;
   list-style-position: outside;
 }
+
+.main-product__collapsible-content {
+  padding-bottom: 1rem;
+}
