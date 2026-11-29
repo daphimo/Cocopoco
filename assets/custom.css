@@ -19,3 +19,25 @@ cart-drawer .rbr-container-element-volume,
 cart-drawer [class*='rbr-container'] {
   display: none !important;
 }
+
+.shopify-policy__container ul li p {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+.shopify-policy__container ul li {
+  margin: 0 0 0.5em 1.2em;
+  list-style-position: outside;
+}
+
+.shopify-policy__container ol li p {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+.shopify-policy__container ol li {
+  margin: 0 0 0.5em 1.2em;
+  list-style-position: outside;
+}
