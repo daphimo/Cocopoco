@@ -207,10 +207,118 @@
         "padding_bottom_mobile": 48
       }
     },
+     "videos_rJjiw3": {
+      "type": "videos",
+      "blocks": {
+        "video_AArcd8": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Crocs Bag.mp4"
+          }
+        },
+        "video_pWW7Ad": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Premium Kids Backpack with Detachable Sling Bag.MP4"
+          }
+        },
+        "video_Kk7Ygh": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/13-14 Inch Waterproof Puffer Laptop Sleeve.MP4"
+          }
+        },
+        "video_kayExp": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Viral Chicu Tom 3D Animal Insulated Stainless Steel Water Bottle (480ml).MP4"
+          }
+        },
+        "video_dnBVLn": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Watercolor Book.MP4"
+          }
+        },
+        "video_WxrGCr": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Sanrio Character Mini Hot Water Bag 400ml.MP4"
+          }
+        },
+        "video_39bUQT": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Kuromi Pop Up Keychain.MP4"
+          }
+        },
+        "video_CYjHRA": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/1200ml Vacuum Insulated Water Bottle – Stainless Steel Reusable Bottle.MP4"
+          }
+        },
+        "video_b6qTjk": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/2025-07-24_14_27_45_video (1).MP4"
+          }
+        }
+      },
+      "block_order": [
+        "video_AArcd8",
+        "video_pWW7Ad",
+        "video_Kk7Ygh",
+        "video_kayExp",
+        "video_dnBVLn",
+        "video_WxrGCr",
+        "video_39bUQT",
+        "video_CYjHRA",
+        "video_b6qTjk"
+      ],
+      "name": "Videos",
+      "settings": {
+        "show_header": true,
+        "accent_title": "CUSTOMER LOVE",
+        "heading": "Tiny things. Very big smiles. 💌",
+        "show_view_all": true,
+        "view_all_text": "VIEW ALL",
+        "view_all_link": "shopify://pages/reviews",
+        "description": "",
+        "header_alignment": "left",
+        "data_source": "blocks",
+        "metaobject_limit": 12,
+        "section_width": "page_width",
+        "max_width": 1480,
+        "slide_type": "loop",
+        "desktop_count": 4.5,
+        "mobile_count": 1.5,
+        "show_nav_button": true,
+        "show_pagination": true,
+        "enable_drag": true,
+        "autoplay_slides": true,
+        "slide_speed": 4,
+        "card_gap": 16,
+        "card_gap_mobile": 12,
+        "video_aspect_ratio": "9 / 14",
+        "autoplay": true,
+        "loop": true,
+        "muted": true,
+        "pause_offscreen": true,
+        "card_radius": 18,
+        "show_card_border": true,
+        "card_border_opacity": 18,
+        "padding_top": 64,
+        "padding_bottom": 72,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 48
+      }
+    },
   },
   "order": [
     "main",
     "17908758064d6dc70b",
-    "shoppable_videos_mcC6A3"
+    "shoppable_videos_mcC6A3",
+    "videos_rJjiw3"
   ]
 }
