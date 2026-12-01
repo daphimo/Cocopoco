@@ -105,109 +105,7 @@
         "padding_bottom_mobile": 56
       }
     },
-    "shoppable_videos_mcC6A3": {
-      "type": "shoppable-videos",
-      "blocks": {
-        "shoppable_video_wAz7F7": {
-          "type": "shoppable_video",
-          "settings": {
-            "video": "shopify://files/videos/1200ml Vacuum Insulated Water Bottle – Stainless Steel Reusable Bottle.MP4",
-            "product": "premium-water-bottle"
-          }
-        },
-        "shoppable_video_Tcfyjt": {
-          "type": "shoppable_video",
-          "settings": {
-            "video": "shopify://files/videos/Kuromi Pop Up Keychain.MP4",
-            "product": "kuromi-pop-up-keychain"
-          }
-        },
-        "shoppable_video_GCef7p": {
-          "type": "shoppable_video",
-          "settings": {
-            "video": "shopify://files/videos/Sanrio Character Mini Hot Water Bag 400ml.MP4",
-            "product": "sanrio-mini-hot-water-bag"
-          }
-        },
-        "shoppable_video_bxCyrJ": {
-          "type": "shoppable_video",
-          "settings": {
-            "video": "shopify://files/videos/Crocs Bag.mp4",
-            "product": "croc-bag-small"
-          }
-        },
-        "shoppable_video_PkqWjc": {
-          "type": "shoppable_video",
-          "settings": {
-            "video": "shopify://files/videos/Viral Chicu Tom 3D Animal Insulated Stainless Steel Water Bottle (480ml).MP4",
-            "product": "viral-chicu-tom-3d-animal-insulated-stainless-steel-water-bottle-480ml"
-          }
-        },
-        "shoppable_video_XmCYXE": {
-          "type": "shoppable_video",
-          "settings": {
-            "video": "shopify://files/videos/13-14 Inch Waterproof Puffer Laptop Sleeve.MP4",
-            "product": "laptop-sleeve"
-          }
-        },
-        "shoppable_video_J6dYW6": {
-          "type": "shoppable_video",
-          "settings": {
-            "video": "shopify://files/videos/Premium Kids Backpack with Detachable Sling Bag.MP4",
-            "product": "premium-kids-backpack-with-detachable-sling-bag"
-          }
-        }
-      },
-      "block_order": [
-        "shoppable_video_wAz7F7",
-        "shoppable_video_Tcfyjt",
-        "shoppable_video_GCef7p",
-        "shoppable_video_bxCyrJ",
-        "shoppable_video_PkqWjc",
-        "shoppable_video_XmCYXE",
-        "shoppable_video_J6dYW6"
-      ],
-      "name": "Shoppable Videos",
-      "settings": {
-        "show_header": true,
-        "accent_title": "Shop the moment",
-        "heading": "Watch. Discover. Shop.",
-        "description": "",
-        "header_alignment": "left",
-        "data_source": "blocks",
-        "metaobject_limit": 12,
-        "section_width": "page_width",
-        "max_width": 1480,
-        "slide_type": "loop",
-        "desktop_count": 4.5,
-        "mobile_count": 1.5,
-        "show_nav_button": true,
-        "show_pagination": true,
-        "enable_drag": true,
-        "autoplay_slides": true,
-        "slide_speed": 4,
-        "card_gap": 16,
-        "card_gap_mobile": 12,
-        "video_aspect_ratio": "9 / 14",
-        "autoplay": true,
-        "loop": true,
-        "muted": true,
-        "pause_offscreen": true,
-        "card_radius": 18,
-        "show_card_border": true,
-        "card_border_opacity": 18,
-        "product_stripe_bottom": 12,
-        "product_stripe_inset": 12,
-        "stripe_radius": 12,
-        "stripe_product_image_size": 54,
-        "shop_button_label": "Shop",
-        "padding_top": 64,
-        "padding_bottom": 72,
-        "padding_top_mobile": 40,
-        "padding_bottom_mobile": 48
-      }
-    },
-     "videos_rJjiw3": {
+    "videos_rJjiw3": {
       "type": "videos",
       "blocks": {
         "video_AArcd8": {
@@ -313,12 +211,11 @@
         "padding_top_mobile": 40,
         "padding_bottom_mobile": 48
       }
-    },
+    }
   },
   "order": [
     "main",
     "17908758064d6dc70b",
-    "shoppable_videos_mcC6A3",
     "videos_rJjiw3"
   ]
 }
