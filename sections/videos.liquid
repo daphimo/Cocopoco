@@ -1,0 +1,575 @@
+{% render 'brand-colors' %}
+
+{% liquid
+  assign view_all_url = section.settings.view_all_link
+  if view_all_url == blank
+    assign view_all_url = routes.root_url
+  endif
+%}
+{{ 'section-videos.css' | asset_url | stylesheet_tag }}
+
+{% if section.settings.data_source == 'metaobjects' %}
+  {% assign video_items = shop.metaobjects.shopable_video_popup.values %}
+{% else %}
+  {% assign video_items = section.blocks %}
+{% endif %}
+
+{% assign rendered_count = 0 %}
+{% capture video_cards %}
+  {% for video_item in video_items %}
+    {% if section.settings.data_source == 'metaobjects' and rendered_count >= section.settings.metaobject_limit %}
+      {% break %}
+    {% endif %}
+
+    {% if section.settings.data_source == 'metaobjects' %}
+      {% assign current_video = video_item.video.value %}
+      {% assign current_poster = current_video.preview_image %}
+    {% else %}
+      {% assign current_video = video_item.settings.video %}
+      {% assign current_poster = video_item.settings.poster_image | default: current_video.preview_image %}
+    {% endif %}
+
+    {% if current_video != blank and current_video.sources != blank %}
+      {% assign rendered_count = rendered_count | plus: 1 %}
+      <li class="videos-section__card"
+        {% if section.settings.data_source == 'blocks' %}{{ video_item.shopify_attributes }}{% endif %}
+      >
+        <div class="videos-section__media">
+          {% if current_poster != blank %}
+            {{ current_poster | image_url: width: 720 | image_tag: widths: '320, 480, 640, 720', sizes: '(max-width: 749px) 67vw, 29vw', loading: 'lazy', class: 'videos-section__poster', alt: section.settings.heading }}
+          {% endif %}
+          <template data-card-video-template>
+            <video
+              class="videos-section__video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              {% if current_poster != blank %}poster="{{ current_poster | image_url: width: 720 }}"{% endif %}
+            >
+              {% for video_source in current_video.sources %}
+                <source src="{{ video_source.url }}" type="{{ video_source.mime_type }}">
+              {% endfor %}
+            </video>
+          </template>
+        </div>
+        <button class="videos-section__open" type="button" data-reel-open data-reel-index="{{ rendered_count | minus: 1 }}" aria-label="Watch video {{ rendered_count }}"></button>
+      </li>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+
+{% assign popup_count = 0 %}
+{% capture popup_reels %}
+  {% for video_item in video_items %}
+    {% if section.settings.data_source == 'metaobjects' and popup_count >= section.settings.metaobject_limit %}
+      {% break %}
+    {% endif %}
+    {% if section.settings.data_source == 'metaobjects' %}
+      {% assign current_video = video_item.video.value %}
+      {% assign current_poster = current_video.preview_image %}
+    {% else %}
+      {% assign current_video = video_item.settings.video %}
+      {% assign current_poster = video_item.settings.poster_image | default: current_video.preview_image %}
+    {% endif %}
+    {% if current_video != blank and current_video.sources != blank %}
+      {% assign popup_count = popup_count | plus: 1 %}
+      <li class="splide__slide videos-reel__slide">
+        <div class="videos-reel__player">
+          {% if current_poster != blank %}
+            {{ current_poster | image_url: width: 1000 | image_tag: widths: '480, 720, 1000', sizes: '(max-width: 749px) 100vw, 460px', loading: 'lazy', class: 'videos-reel__poster', alt: section.settings.heading }}
+          {% endif %}
+          <template data-reel-video-template>
+            <video class="videos-reel__video" preload="none" playsinline {% if section.settings.loop %}loop{% endif %} {% if current_poster != blank %}poster="{{ current_poster | image_url: width: 1000 }}"{% endif %}>
+              {% for video_source in current_video.sources %}
+                <source src="{{ video_source.url }}" type="{{ video_source.mime_type }}">
+              {% endfor %}
+            </video>
+          </template>
+          <div class="videos-reel__loader" data-reel-loader role="status" aria-label="Loading video">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="videos-reel__overlay">
+            <div class="videos-reel__top">
+              <div class="videos-reel__logo">
+                {% if settings.logo != blank %}
+                  {{ settings.logo | image_url: width: 260 | image_tag: widths: '130,260', sizes: '130px', loading: 'lazy', alt: shop.name }}
+                {% else %}
+                  <span>{{ shop.name | escape }}</span>
+                {% endif %}
+              </div>
+              <button class="videos-reel__close" type="button" aria-label="Close videos">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg>
+              </button>
+            </div>
+            <div class="videos-reel__actions">
+              <button class="videos-reel__playback is-playing" type="button" aria-label="Pause video" aria-pressed="true">
+                <svg class="videos-reel__pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+                <svg class="videos-reel__play-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg>
+              </button>
+              <button class="videos-reel__sound" type="button" aria-label="Mute video" aria-pressed="false">
+                <svg class="videos-reel__sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>
+                <svg class="videos-reel__sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+              </button>
+            </div>
+        </div>
+      </li>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+
+{% if rendered_count > 0 or request.design_mode %}
+  <section
+    id="Videos-{{ section.id }}"
+    class="videos-section"
+    data-videos-section
+    data-width="{{ section.settings.section_width }}"
+    data-header-alignment="{{ section.settings.header_alignment }}"
+    data-card-border="{{ section.settings.show_card_border }}"
+    data-autoplay="{{ section.settings.autoplay }}"
+    data-autoplay-slides="{{ section.settings.autoplay_slides }}"
+    data-slide-speed="{{ section.settings.slide_speed }}"
+    data-pause-offscreen="{{ section.settings.pause_offscreen }}"
+    data-slide-type="{{ section.settings.slide_type }}"
+    data-drag-enabled="{{ section.settings.enable_drag }}"
+    data-splide-script="{{ 'cust-splide.min.js' | asset_url }}"
+    data-splide-style="{{ 'cust-splide-core.min.css' | asset_url }}"
+    style="--sv-padding-top: {{ section.settings.padding_top }}px; --sv-padding-bottom: {{ section.settings.padding_bottom }}px; --sv-padding-top-mobile: {{ section.settings.padding_top_mobile }}px; --sv-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px; --sv-max-width: {{ section.settings.max_width }}px; --sv-aspect-ratio: {{ section.settings.video_aspect_ratio }}; --sv-card-radius: {{ section.settings.card_radius }}px; --sv-border-opacity: {{ section.settings.card_border_opacity }}%; --sv-header-alignment: {{ section.settings.header_alignment }}; --sv-desktop-count: {{ section.settings.desktop_count }}; --sv-mobile-count: {{ section.settings.mobile_count }}; --sv-card-gap: {{ section.settings.card_gap }}px; --sv-card-gap-mobile: {{ section.settings.card_gap_mobile }}px;"
+  >
+    <div class="videos-section__inner">
+      {% if rendered_count > 0 %}
+        <script src="{{ 'section-videos.js' | asset_url }}" defer></script>
+      {% endif %}
+      {% if section.settings.show_header or section.settings.show_view_all %}
+        <header class="videos-section__header">
+          <div class="videos-section__heading-group">
+            <div class="videos-section__heading">
+              {% if section.settings.accent_title != blank %}<p class="videos-section__eyebrow">{{ section.settings.accent_title | escape }}</p>{% endif %}
+              {% if section.settings.heading != blank %}<h2 class="videos-section__title">{{ section.settings.heading | escape }}</h2>{% endif %}
+              {% if section.settings.description != blank %}<p class="videos-section__description">{{ section.settings.description | escape | newline_to_br }}</p>{% endif %}
+            </div>
+          </div>
+          {% if section.settings.show_view_all and section.settings.view_all_text != blank %}
+            <a class="videos-section__view-all" href="{{ view_all_url }}">
+              <span>{{ section.settings.view_all_text | escape }}</span>
+              <span class="videos-section__view-all-icon">{% render 'icons', icon: 'arrow-right' %}</span>
+            </a>
+          {% endif %}
+        </header>
+      {% endif %}
+      {% if rendered_count > 0 %}
+        <div class="videos-section__slider" data-videos-slider>
+          <div class="videos-section__stage">
+            <div class="videos-section__track" data-videos-track tabindex="0" role="region" aria-label="Videos">
+              <ul class="videos-section__list" role="list">{{ video_cards }}</ul>
+            </div>
+            {% if section.settings.show_nav_button %}
+              <div class="videos-section__arrows">
+                <button class="videos-section__arrow videos-section__arrow--prev" type="button" data-videos-prev aria-label="Previous video">
+                  <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="m15 10 12 10-12 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="videos-section__arrow videos-section__arrow--next" type="button" data-videos-next aria-label="Next video">
+                  <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="m15 10 12 10-12 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            {% endif %}
+          </div>
+          {% if section.settings.show_pagination %}
+            <div class="videos-section__progress" role="progressbar" aria-label="Video slider progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="videos-section__progress-bar"></div>
+            </div>
+          {% endif %}
+        </div>
+      {% elsif request.design_mode %}
+        <p class="videos-section__empty">Add video blocks or select Metaobjects as the video source.</p>
+      {% endif %}
+    </div>
+  </section>
+  {% if rendered_count > 0 %}
+    <div class="videos-reel__modal" data-reel-modal hidden role="dialog" aria-modal="true" aria-label="Videos">
+      <div class="splide videos-reel__slider" data-reel-slider data-splide='{"type":"slide","direction":"ttb","height":"100dvh","perPage":1,"perMove":1,"arrows":false,"pagination":false,"drag":true,"wheel":true,"wheelMinThreshold":30,"wheelSleep":450,"releaseWheel":true,"keyboard":"focused","noDrag":".videos-reel__top *, .videos-reel__actions *"}'>
+        <div class="splide__track"><ul class="splide__list" role="list">{{ popup_reels }}</ul></div>
+      </div>
+    </div>
+  {% endif %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "Videos",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "Show header",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "accent_title",
+      "label": "Accent title",
+      "default": "Watch the moment"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Watch. Discover. Enjoy."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View all button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View all text",
+      "default": "VIEW ALL"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View all link",
+      "info": "Defaults to the home page when blank."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Video source"
+    },
+    {
+      "type": "select",
+      "id": "data_source",
+      "label": "Video source",
+      "options": [
+        {
+          "value": "blocks",
+          "label": "Section blocks"
+        },
+        {
+          "value": "metaobjects",
+          "label": "Metaobjects"
+        }
+      ],
+      "default": "blocks"
+    },
+    {
+      "type": "range",
+      "id": "metaobject_limit",
+      "label": "Maximum metaobject videos",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "options": [
+        {
+          "value": "page_width",
+          "label": "Page width"
+        },
+        {
+          "value": "full_width",
+          "label": "Full width"
+        }
+      ],
+      "default": "page_width"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum width",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1480
+    },
+    {
+      "type": "header",
+      "content": "Slider"
+    },
+    {
+      "type": "select",
+      "id": "slide_type",
+      "label": "Slide type",
+      "options": [
+        { "value": "slide", "label": "Slide" },
+        { "value": "loop", "label": "Loop" }
+      ],
+      "default": "loop"
+    },
+    {
+      "type": "range",
+      "id": "desktop_count",
+      "label": "Videos visible on desktop",
+      "min": 1,
+      "max": 5,
+      "step": 0.5,
+      "default": 3.5
+    },
+    {
+      "type": "range",
+      "id": "mobile_count",
+      "label": "Videos visible on mobile",
+      "min": 1,
+      "max": 2.5,
+      "step": 0.5,
+      "default": 1.5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav_button",
+      "label": "Show navigation buttons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show progress bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_drag",
+      "label": "Drag to slide",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_slides",
+      "label": "Autoplay slides",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "slide_speed",
+      "label": "Change slide every",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Card gap",
+      "min": 4,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_gap_mobile",
+      "label": "Mobile card gap",
+      "min": 4,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "video_aspect_ratio",
+      "label": "Video aspect ratio",
+      "options": [
+        {
+          "value": "9 / 16",
+          "label": "9:16"
+        },
+        {
+          "value": "9 / 14",
+          "label": "9:14"
+        },
+        {
+          "value": "4 / 5",
+          "label": "4:5"
+        },
+        {
+          "value": "3 / 4",
+          "label": "3:4"
+        }
+      ],
+      "default": "9 / 14"
+    },
+    {
+      "type": "header",
+      "content": "Playback"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay videos",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Loop videos",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "muted",
+      "label": "Muted videos",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_offscreen",
+      "label": "Pause videos outside viewport",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Video card"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "checkbox",
+      "id": "show_card_border",
+      "label": "Show card border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "card_border_opacity",
+      "label": "Card border opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "image_picker",
+          "id": "poster_image",
+          "label": "Poster image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Videos",
+      "blocks": [
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+
