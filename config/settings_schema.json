@@ -1645,6 +1645,7 @@
       {
         "type": "select",
         "id": "envType",
+        "label": "Environment",
         "options": [
           {
             "value": "qa",
