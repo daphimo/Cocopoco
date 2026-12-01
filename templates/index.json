@@ -1056,8 +1056,27 @@
     "testimonial_Vgrm9K": {
       "type": "videos",
       "blocks": {
-        "video_wAz7F7": {
-          "type": "video",
+        "testimonial_DejHT7": {
+          "type": "testimonial",
+          "disabled": true,
+          "settings": {
+            "brand_background_color": "#ffffff",
+            "brand_caption_color": "#b86a8a",
+            "brand_heading_color": "#341824",
+            "brand_text_color": "#4a4145",
+            "brand_border_color": "#f9d5e6",
+            "brand_button_background": "#e83e8c",
+            "brand_button_background_mobile": "#ec64a4",
+            "brand_button_text_color": "#ffffff",
+            "rating": 5,
+            "quote": "<p>Everything is so cute and the quality is amazing.</p>",
+            "name": "Customer name",
+            "location": "City",
+            "badge": "Verified buyer"
+          }
+        },
+        "testimonial_GgQ33Y": {
+          "type": "testimonial",
           "settings": {
             "video": "shopify://files/videos/1200ml Vacuum Insulated Water Bottle – Stainless Steel Reusable Bottle.MP4"
           }
@@ -1100,13 +1119,10 @@
         }
       },
       "block_order": [
-        "video_wAz7F7",
-        "video_Tcfyjt",
-        "video_GCef7p",
-        "video_bxCyrJ",
-        "video_PkqWjc",
-        "video_XmCYXE",
-        "video_J6dYW6"
+        "testimonial_DejHT7",
+        "testimonial_GgQ33Y",
+        "testimonial_QN986R",
+        "testimonial_8BdnAb"
       ],
       "name": "Videos",
       "settings": {
