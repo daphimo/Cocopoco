@@ -1036,7 +1036,7 @@
             "corner_styling": "soft",
             "header_text_color": "#000000",
             "text_color": "#000000",
-            "card_color": "#F9F9F9",
+            "card_color": "#f9f9f9",
             "stars_color": "",
             "arrows_color": "#000000",
             "transition_speed": 5,
@@ -1053,82 +1053,83 @@
         "include_margins": true
       }
     },
-    "testimonial_Vgrm9K": {
+    "videos_rJjiw3": {
       "type": "videos",
       "blocks": {
-        "testimonial_DejHT7": {
-          "type": "testimonial",
-          "disabled": true,
-          "settings": {
-            "brand_background_color": "#ffffff",
-            "brand_caption_color": "#b86a8a",
-            "brand_heading_color": "#341824",
-            "brand_text_color": "#4a4145",
-            "brand_border_color": "#f9d5e6",
-            "brand_button_background": "#e83e8c",
-            "brand_button_background_mobile": "#ec64a4",
-            "brand_button_text_color": "#ffffff",
-            "rating": 5,
-            "quote": "<p>Everything is so cute and the quality is amazing.</p>",
-            "name": "Customer name",
-            "location": "City",
-            "badge": "Verified buyer"
-          }
-        },
-        "testimonial_GgQ33Y": {
-          "type": "testimonial",
-          "settings": {
-            "video": "shopify://files/videos/1200ml Vacuum Insulated Water Bottle – Stainless Steel Reusable Bottle.MP4"
-          }
-        },
-        "video_Tcfyjt": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://files/videos/Kuromi Pop Up Keychain.MP4"
-          }
-        },
-        "video_GCef7p": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://files/videos/Sanrio Character Mini Hot Water Bag 400ml.MP4"
-          }
-        },
-        "video_bxCyrJ": {
+        "video_AArcd8": {
           "type": "video",
           "settings": {
             "video": "shopify://files/videos/Crocs Bag.mp4"
           }
         },
-        "video_PkqWjc": {
+        "video_pWW7Ad": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/Viral Chicu Tom 3D Animal Insulated Stainless Steel Water Bottle (480ml).MP4"
+            "video": "shopify://files/videos/Premium Kids Backpack with Detachable Sling Bag.MP4"
           }
         },
-        "video_XmCYXE": {
+        "video_Kk7Ygh": {
           "type": "video",
           "settings": {
             "video": "shopify://files/videos/13-14 Inch Waterproof Puffer Laptop Sleeve.MP4"
           }
         },
-        "video_J6dYW6": {
+        "video_kayExp": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/Premium Kids Backpack with Detachable Sling Bag.MP4"
+            "video": "shopify://files/videos/Viral Chicu Tom 3D Animal Insulated Stainless Steel Water Bottle (480ml).MP4"
+          }
+        },
+        "video_dnBVLn": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Watercolor Book.MP4"
+          }
+        },
+        "video_WxrGCr": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Sanrio Character Mini Hot Water Bag 400ml.MP4"
+          }
+        },
+        "video_39bUQT": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Kuromi Pop Up Keychain.MP4"
+          }
+        },
+        "video_CYjHRA": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/1200ml Vacuum Insulated Water Bottle – Stainless Steel Reusable Bottle.MP4"
+          }
+        },
+        "video_b6qTjk": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/2025-07-24_14_27_45_video (1).MP4"
           }
         }
       },
       "block_order": [
-        "testimonial_DejHT7",
-        "testimonial_GgQ33Y",
-        "testimonial_QN986R",
-        "testimonial_8BdnAb"
+        "video_AArcd8",
+        "video_pWW7Ad",
+        "video_Kk7Ygh",
+        "video_kayExp",
+        "video_dnBVLn",
+        "video_WxrGCr",
+        "video_39bUQT",
+        "video_CYjHRA",
+        "video_b6qTjk"
       ],
       "name": "Videos",
       "settings": {
         "show_header": true,
         "accent_title": "CUSTOMER LOVE",
         "heading": "Tiny things. Very big smiles. 💌",
+        "show_view_all": true,
+        "view_all_text": "VIEW ALL",
+        "view_all_link": "shopify://pages/reviews",
         "description": "",
         "header_alignment": "left",
         "data_source": "blocks",
@@ -1156,10 +1157,121 @@
         "padding_top": 64,
         "padding_bottom": 72,
         "padding_top_mobile": 40,
-        "padding_bottom_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "testimonial_Vgrm9K": {
+      "type": "testimonial",
+      "blocks": {
+        "testimonial_DejHT7": {
+          "type": "testimonial",
+          "disabled": true,
+          "settings": {
+            "brand_background_color": "#ffffff",
+            "brand_caption_color": "#b86a8a",
+            "brand_heading_color": "#341824",
+            "brand_text_color": "#4a4145",
+            "brand_border_color": "#f9d5e6",
+            "brand_button_background": "#e83e8c",
+            "brand_button_background_mobile": "#ec64a4",
+            "brand_button_text_color": "#ffffff",
+            "rating": 5,
+            "quote": "<p>Everything is so cute and the quality is amazing.</p>",
+            "name": "Customer name",
+            "location": "City",
+            "badge": "Verified buyer"
+          }
+        },
+        "testimonial_GgQ33Y": {
+          "type": "testimonial",
+          "settings": {
+            "brand_background_color": "#ffffff",
+            "brand_caption_color": "#b86a8a",
+            "brand_heading_color": "#341824",
+            "brand_text_color": "#4a4145",
+            "brand_border_color": "#f9d5e6",
+            "brand_button_background": "#e83e8c",
+            "brand_button_background_mobile": "#ec64a4",
+            "brand_button_text_color": "#ffffff",
+            "rating": 5,
+            "quote": "<p>“I bought one for myself and immediately ordered another as a gift!”</p>",
+            "name": "Aditi R.",
+            "location": "Pune",
+            "badge": "Verified buyer"
+          }
+        },
+        "testimonial_QN986R": {
+          "type": "testimonial",
+          "settings": {
+            "brand_background_color": "#ffffff",
+            "brand_caption_color": "#b86a8a",
+            "brand_heading_color": "#341824",
+            "brand_text_color": "#4a4145",
+            "brand_border_color": "#f9d5e6",
+            "brand_button_background": "#e83e8c",
+            "brand_button_background_mobile": "#ec64a4",
+            "brand_button_text_color": "#ffffff",
+            "rating": 5,
+            "quote": "<p>“Everything is SO cute and the quality is actually amazing.”</p>",
+            "name": "Meher K.",
+            "location": "Delhi",
+            "badge": "Verified buyer"
+          }
+        },
+        "testimonial_8BdnAb": {
+          "type": "testimonial",
+          "settings": {
+            "brand_background_color": "#ffffff",
+            "brand_caption_color": "#b86a8a",
+            "brand_heading_color": "#341824",
+            "brand_text_color": "#4a4145",
+            "brand_border_color": "#f9d5e6",
+            "brand_button_background": "#e83e8c",
+            "brand_button_background_mobile": "#ec64a4",
+            "brand_button_text_color": "#ffffff",
+            "rating": 5,
+            "quote": "<p>“The perfect little pick-me-up. My desk finally has a personality.”</p>",
+            "name": "Sanya P.",
+            "location": "Bengaluru",
+            "badge": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_DejHT7",
+        "testimonial_GgQ33Y",
+        "testimonial_QN986R",
+        "testimonial_8BdnAb"
+      ],
+      "disabled": true,
+      "name": "Testimonials",
+      "settings": {
+        "brand_background_color": "#ffffff",
+        "brand_caption_color": "#b86a8a",
+        "brand_heading_color": "#341824",
+        "brand_text_color": "#4a4145",
+        "brand_border_color": "#f9d5e6",
+        "brand_button_background": "#e83e8c",
+        "brand_button_background_mobile": "#ec64a4",
+        "brand_button_text_color": "#ffffff",
+        "caption": "CUSTOMER LOVE",
+        "caption_color": "#7a5368",
+        "title": "Tiny things. Very big smiles. 💌",
+        "title_size": 32,
+        "title_color": "#2a0f1c",
         "show_view_all": true,
         "view_all_text": "VIEW ALL",
-        "view_all_link": "shopify://pages/reviews"
+        "view_all_link": "shopify://pages/reviews",
+        "background_color": "#ffffff",
+        "card_background": "#ffffff",
+        "star_color": "#e64d95",
+        "text_color": "#2a0f1c",
+        "meta_color": "#7a5368",
+        "text_size": 13,
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "mobile_padding_top": 24,
+        "mobile_padding_bottom": 24
       }
     },
     "featured_collection_mMx74h": {
@@ -1635,6 +1747,7 @@
     "pill_links_DnYNRy",
     "image_with_text_tLinQ7",
     "1795761881d83b9305",
+    "videos_rJjiw3",
     "testimonial_Vgrm9K",
     "featured_collection_mMx74h",
     "richtext_tPnTPk",
