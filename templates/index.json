@@ -1007,52 +1007,6 @@
         "mobile_padding_bottom": 24
       }
     },
-    "1795761881d83b9305": {
-      "type": "apps",
-      "blocks": {
-        "judge_me_reviews_cards_carousel_44mjYf": {
-          "type": "shopify://apps/judge-me-reviews/blocks/cards_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "show_sample_reviews": true,
-            "reviews_selection": "product_reviews",
-            "products": [],
-            "filter_pinned": false,
-            "filter_featured": false,
-            "filter_custom_tags": "",
-            "star_rating": "all",
-            "show_review_media": true,
-            "display_order": "media_first",
-            "no_image_fallback": "product_image",
-            "max_reviews": 20,
-            "review_length": "medium",
-            "text_size": "medium",
-            "image_ratio": "1",
-            "reviews_shown": 5,
-            "show_reviewer_name": true,
-            "show_product_name": true,
-            "hide_arrows_mobile": true,
-            "arrows_position": "sides",
-            "max_width": 1600,
-            "corner_styling": "soft",
-            "header_text_color": "#000000",
-            "text_color": "#000000",
-            "card_color": "#f9f9f9",
-            "stars_color": "",
-            "arrows_color": "#000000",
-            "transition_speed": 5,
-            "header_text": "Customers are saying",
-            "show_average_rating": true,
-            "rating_display": "show_avg_text"
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_cards_carousel_44mjYf"
-      ],
-      "settings": {
-        "include_margins": true
-      }
-    },
     "videos_rJjiw3": {
       "type": "videos",
       "blocks": {
@@ -1088,24 +1042,28 @@
         },
         "video_WxrGCr": {
           "type": "video",
+          "disabled": true,
           "settings": {
             "video": "shopify://files/videos/Sanrio Character Mini Hot Water Bag 400ml.MP4"
           }
         },
         "video_39bUQT": {
           "type": "video",
+          "disabled": true,
           "settings": {
             "video": "shopify://files/videos/Kuromi Pop Up Keychain.MP4"
           }
         },
         "video_CYjHRA": {
           "type": "video",
+          "disabled": true,
           "settings": {
             "video": "shopify://files/videos/1200ml Vacuum Insulated Water Bottle – Stainless Steel Reusable Bottle.MP4"
           }
         },
         "video_b6qTjk": {
           "type": "video",
+          "disabled": true,
           "settings": {
             "video": "shopify://files/videos/2025-07-24_14_27_45_video (1).MP4"
           }
@@ -1301,6 +1259,52 @@
         "padding_bottom": 48,
         "mobile_padding_top": 30,
         "mobile_padding_bottom": 30
+      }
+    },
+    "1795761881d83b9305": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_cards_carousel_44mjYf": {
+          "type": "shopify://apps/judge-me-reviews/blocks/cards_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "show_sample_reviews": true,
+            "reviews_selection": "product_reviews",
+            "products": [],
+            "filter_pinned": false,
+            "filter_featured": false,
+            "filter_custom_tags": "",
+            "star_rating": "all",
+            "show_review_media": true,
+            "display_order": "media_first",
+            "no_image_fallback": "product_image",
+            "max_reviews": 20,
+            "review_length": "medium",
+            "text_size": "medium",
+            "image_ratio": "1",
+            "reviews_shown": 5,
+            "show_reviewer_name": true,
+            "show_product_name": true,
+            "hide_arrows_mobile": true,
+            "arrows_position": "sides",
+            "max_width": 1600,
+            "corner_styling": "soft",
+            "header_text_color": "#000000",
+            "text_color": "#000000",
+            "card_color": "#f9f9f9",
+            "stars_color": "",
+            "arrows_color": "#000000",
+            "transition_speed": 5,
+            "header_text": "Customers are saying",
+            "show_average_rating": true,
+            "rating_display": "show_avg_text"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_cards_carousel_44mjYf"
+      ],
+      "settings": {
+        "include_margins": true
       }
     },
     "richtext_tPnTPk": {
@@ -1746,10 +1750,10 @@
     "image_with_text_hhGUDa",
     "pill_links_DnYNRy",
     "image_with_text_tLinQ7",
-    "1795761881d83b9305",
     "videos_rJjiw3",
     "testimonial_Vgrm9K",
     "featured_collection_mMx74h",
+    "1795761881d83b9305",
     "richtext_tPnTPk",
     "shoppable_videos_mcC6A3",
     "179077457400d04445",
