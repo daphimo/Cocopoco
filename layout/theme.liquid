@@ -472,6 +472,46 @@
         }
       })();
     </script>
+    {%- if request.page_type == 'index' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "@id": "https://cocopoco.in/#store",
+  "name": "CocoPoco - The Gift Shop",
+  "alternateName": "CocoPoco",
+  "description": "Kawaii stationery and gift shop in Newtown, Kolkata. Romanticize your everyday.",
+  "url": "https://cocopoco.in",
+  {%- if settings.logo != blank %}
+  "logo": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }},
+  "image": {{ settings.logo | image_url: width: 1200 | prepend: 'https:' | json }},
+  {%- endif %}
+  "telephone": "+91-8584072905",
+  "email": "info@cocopoco.in",
+  "priceRange": "₹₹",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Ground Floor, AI 97, Street Number 25, Newtown",
+    "addressLocality": "Kolkata",
+    "addressRegion": "West Bengal",
+    "postalCode": "700156",
+    "addressCountry": "IN"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    "opens": "16:30",
+    "closes": "20:30"
+  }],
+  "sameAs": [
+    "https://www.instagram.com/cocopocothegiftshop/",
+    "https://www.facebook.com/profile.php?id=61562971212410",
+    "https://www.youtube.com/@cocopocothegiftshop",
+    "https://in.pinterest.com/cocopocothegiftshop/"
+  ]
+}
+</script>
+{%- endif -%}
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
