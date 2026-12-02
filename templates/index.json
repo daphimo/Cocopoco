@@ -1030,12 +1030,14 @@
         },
         "video_kayExp": {
           "type": "video",
+          "disabled": true,
           "settings": {
             "video": "shopify://files/videos/Viral Chicu Tom 3D Animal Insulated Stainless Steel Water Bottle (480ml).MP4"
           }
         },
         "video_dnBVLn": {
           "type": "video",
+          "disabled": true,
           "settings": {
             "video": "shopify://files/videos/Watercolor Book.MP4"
           }
@@ -1102,14 +1104,14 @@
         "enable_drag": true,
         "autoplay_slides": true,
         "slide_speed": 4,
-        "card_gap": 16,
+        "card_gap": 36,
         "card_gap_mobile": 12,
         "video_aspect_ratio": "9 / 14",
         "autoplay": true,
         "loop": true,
         "muted": true,
         "pause_offscreen": true,
-        "card_radius": 18,
+        "card_radius": 16,
         "show_card_border": true,
         "card_border_opacity": 18,
         "padding_top": 64,
