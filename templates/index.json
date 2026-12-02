@@ -1010,6 +1010,12 @@
     "videos_rJjiw3": {
       "type": "videos",
       "blocks": {
+        "video_cbTjwR": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/3CD94B06-84B9-4405-8772-ED7706E0A813.MP4"
+          }
+        },
         "video_AArcd8": {
           "type": "video",
           "settings": {
@@ -1072,6 +1078,7 @@
         }
       },
       "block_order": [
+        "video_cbTjwR",
         "video_AArcd8",
         "video_pWW7Ad",
         "video_Kk7Ygh",
