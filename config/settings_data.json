@@ -213,7 +213,7 @@
           "dynamic_message_threshold_1": 999,
           "dynamic_message_1": "You unlocked free shipping!",
           "enable_dynamic_message_2": false,
-          "dynamic_message_threshold_2": 1999,
+          "dynamic_message_threshold_2": 999,
           "dynamic_message_2": "Your order just unlocked an extra reward!",
           "enable_dynamic_message_3": false,
           "dynamic_message_threshold_3": 2499,
