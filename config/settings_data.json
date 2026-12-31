@@ -221,6 +221,7 @@
           "recommendation_heading": "Add a little extra joy ✨",
           "recommended_products": [],
           "flat_shipping_amount": 99,
+          "free_shipping_threshold": 999,
           "enable_minimum_order": true,
           "minimum_order_amount": 499,
           "minimum_order_message": "Add {amount} more to reach the minimum order total of {minimum}.",
