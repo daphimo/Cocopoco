@@ -210,7 +210,7 @@
           "enable_dynamic_message_initial": true,
           "dynamic_message_initial": "₹99 flat shipping on every order",
           "enable_dynamic_message_1": true,
-          "dynamic_message_threshold_1": 1499,
+          "dynamic_message_threshold_1": 999,
           "dynamic_message_1": "You unlocked free shipping!",
           "enable_dynamic_message_2": false,
           "dynamic_message_threshold_2": 1999,
