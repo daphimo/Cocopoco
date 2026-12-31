@@ -171,7 +171,7 @@
             "settings": {
               "discount": 0,
               "reward_label": "Free Shipping",
-              "threshold": 1499,
+              "threshold": 999,
               "before_message": "Add item worth {amount} to get FREE Shipping",
               "after_message": "Congratulations! You unlocked FREE SHIPPING"
             }
